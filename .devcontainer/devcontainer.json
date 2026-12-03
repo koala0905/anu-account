@@ -1,0 +1,50 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/typescript-node
+{
+  "name": "Anu Account",
+  "image": "ghcr.io/koala0905/anu-dev-container:latest",
+  "runArgs": [
+    "--name",
+    "dev-container-anu-account",
+    "--network",
+    "anu-network",
+    "--label",
+    "traefik.enable=true",
+    "--label",
+    "traefik.http.routers.account.rule=Host(`account.traefik.me`)",
+    "--label",
+    "traefik.http.routers.account.entrypoints=web",
+    "--label",
+    "traefik.http.services.account.loadbalancer.server.port=3000",
+    "--dns=172.20.0.2",
+    "--dns-opt=ndots:1"
+  ],
+  // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
+  //"image": "mcr.microsoft.com/devcontainers/typescript-node:5-24-trixie",
+  // "build": {
+  //   "dockerfile": "Dockerfile"
+  // },
+  "customizations": {
+    "vscode": {
+      "extensions": ["esbenp.prettier-vscode", "j69.ejs-beautify"],
+      "settings": {
+        "telemetry.telemetryLevel": "off"
+      }
+    }
+  }
+
+  // Features to add to the dev container. More info: https://containers.dev/features.
+  // "features": {},
+
+  // Use 'forwardPorts' to make a list of ports inside the container available locally.
+  // "forwardPorts": [],
+
+  // Use 'postCreateCommand' to run commands after the container is created.
+  //"postCreateCommand": "curl -fsSL https://opencode.ai/install | bash"
+
+  // Configure tool-specific properties.
+  // "customizations": {},
+
+  // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
+  // "remoteUser": "root"
+}
